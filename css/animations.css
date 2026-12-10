@@ -1,0 +1,169 @@
+/* ==========================================================
+   Memoria de Nochebuena · animaciones
+   Solo se animan transform y opacity para mantener 60 fps.
+   ========================================================== */
+
+/* ---------- 1. Nieve que cae (fondo) ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  opacity: var(--o);
+  animation: snowfall var(--d) linear var(--delay) infinite;
+}
+
+/* El copo cae (padre) y a la vez se balancea (pseudo-elemento) */
+.flake::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cream-100);
+  box-shadow: 0 0 6px oklch(1 0 0 / 0.6);
+  animation: sway 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translateY(-5vh);
+  }
+  to {
+    transform: translateY(105vh);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
+
+/* ---------- 2. Guirnalda de luces ---------- */
+.lights {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: calc(var(--space-3) * -1) 0 0;
+  padding: 0 var(--space-2);
+}
+
+/* El cable */
+.lights::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  border-bottom: 2px solid oklch(0.4 0.04 160);
+  border-radius: 0 0 50% 50%;
+}
+
+.lights i {
+  position: relative;
+  top: 8px;
+  width: 12px;
+  height: 18px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--bulb, var(--red-500));
+  box-shadow: 0 4px 14px 2px var(--bulb, var(--red-500));
+  animation: blink 1.6s ease-in-out infinite alternate;
+}
+
+.lights i:nth-child(3n + 2) { --bulb: var(--gold-400); }
+.lights i:nth-child(3n + 3) { --bulb: var(--pine-300); }
+.lights i:nth-child(even) { animation-delay: 0.8s; }
+
+@keyframes blink {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}
+
+/* ---------- 3. Estrella del título ---------- */
+.brand__title span::after {
+  content: "★";
+  position: absolute;
+  top: -0.15em;
+  margin-left: 0.12em;
+  font-size: 0.45em;
+  color: var(--gold-400);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75) rotate(20deg);
+  }
+}
+
+/* ---------- 4. Reparto de cartas al empezar ---------- */
+/* Va en .card__inner con fill "backwards" para no pisar el giro 3D */
+.card__inner {
+  animation: deal 0.55s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-8deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 5. Pareja encontrada ---------- */
+.card.is-matched {
+  animation: match-pop 0.5s var(--ease-out) 0.4s;
+}
+
+@keyframes match-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.1) rotate(2deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- 6. Fallo: las cartas tiemblan ---------- */
+.card.is-wrong {
+  animation: shake 0.45s ease-in-out 0.45s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-2deg); }
+  40% { transform: translateX(7px) rotate(2deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
