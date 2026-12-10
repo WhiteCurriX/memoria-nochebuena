@@ -382,3 +382,61 @@ body::after {
     min-width: 0;
   }
 }
+
+/* ---------- 10. Ventana de victoria ---------- */
+.win {
+  width: min(92vw, 420px);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  text-align: center;
+  background:
+    radial-gradient(20rem 12rem at 50% 0%, oklch(0.4 0.1 85 / 0.35), transparent 70%),
+    var(--night-800);
+  box-shadow: 0 30px 80px oklch(0 0 0 / 0.55);
+  overflow: hidden;
+}
+
+.win::backdrop {
+  background: oklch(0.1 0.03 250 / 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.win__star {
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--gold-400);
+  text-shadow: 0 0 24px var(--gold-400);
+}
+
+.win__title {
+  margin: var(--space-3) 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.win__text {
+  margin: 0 0 var(--space-4);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+}
+
+.confetti i {
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--red-500);
+}
+
+.confetti i:nth-child(3n + 2) { background: var(--gold-400); }
+.confetti i:nth-child(3n + 3) { background: var(--pine-300); }
