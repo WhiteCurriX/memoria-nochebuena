@@ -1,0 +1,384 @@
+/* ==========================================================
+   Memoria de Nochebuena · estilos base
+   Dirección visual: "postal nocturna" — noche azul profunda,
+   cartas color papel crema y un único acento rojo regalo.
+   ========================================================== */
+
+/* ---------- 1. Tokens de diseño ---------- */
+:root {
+  /* Colores globales */
+  --night-900: oklch(0.16 0.04 250);
+  --night-800: oklch(0.21 0.05 248);
+  --night-700: oklch(0.28 0.06 245);
+  --pine-500: oklch(0.52 0.1 160);
+  --pine-300: oklch(0.78 0.1 158);
+  --cream-100: oklch(0.96 0.02 85);
+  --cream-200: oklch(0.9 0.04 85);
+  --red-500: oklch(0.6 0.21 27);
+  --red-600: oklch(0.52 0.19 27);
+  --gold-400: oklch(0.84 0.14 85);
+
+  /* Colores semánticos */
+  --bg: var(--night-900);
+  --surface: oklch(0.21 0.05 248 / 0.72);
+  --text: var(--cream-100);
+  --text-muted: oklch(0.8 0.03 240);
+  --accent: var(--red-500);
+  --success: var(--pine-500);
+  --line: oklch(0.96 0.02 85 / 0.14);
+
+  /* Tipografía */
+  --font-display: 'Syne', 'Trebuchet MS', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --text-hero: clamp(2.4rem, 4vw + 1rem, 4.2rem);
+
+  /* Espaciado (múltiplos de 4px) y radios */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  /* Interacción */
+  --focus-ring: 3px solid var(--gold-400);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --flip-time: 600ms;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, oklch(0.32 0.08 250 / 0.9), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 110%, oklch(0.3 0.07 165 / 0.6), transparent 60%),
+    var(--bg);
+  overflow-x: hidden;
+}
+
+/* Grano sutil encima de todo para dar textura de postal */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 3. Layout general (Flexbox + Grid) ---------- */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(var(--space-3), 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-4), 3vw, 2.5rem);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  gap: clamp(var(--space-4), 3vw, var(--space-6));
+  align-items: start;
+}
+
+/* ---------- 4. Cabecera ---------- */
+.brand__kicker {
+  margin: 0 0 var(--space-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.brand__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.brand__title span {
+  position: relative;
+  display: block;
+  color: var(--accent);
+}
+
+.stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 6.5rem;
+  padding: 0.75rem var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+}
+
+.stat__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat__value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 5. Panel de reglas ---------- */
+.rules {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+}
+
+.rules h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.rules ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.rules li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.best {
+  margin: var(--space-4) 0 var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--line);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.best strong {
+  color: var(--text);
+}
+
+/* ---------- 6. Botón (5 estados) ---------- */
+.btn {
+  appearance: none;
+  width: 100%;
+  padding: 0.95rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  font: 700 1rem/1 var(--font-body);
+  color: var(--night-900);
+  background: var(--cream-100);
+  box-shadow: 0 5px 0 var(--red-600);
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--red-600);
+  background: var(--gold-400);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--red-600);
+}
+
+.btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- 7. Tablero y cartas ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  max-width: 620px;
+  margin-inline: auto;
+  perspective: 1200px;
+}
+
+.card {
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.card:hover:not(.is-flipped):not(.is-matched) {
+  transform: translateY(-4px) rotate(-1.5deg);
+}
+
+.card:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* Contenedor que gira en 3D */
+.card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-time) var(--ease-out);
+}
+
+.card.is-flipped .card__inner,
+.card.is-matched .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Reverso: papel de regalo de rayas con lazo dorado */
+.card__face--back {
+  overflow: hidden;
+  border: 3px solid var(--cream-100);
+  background: repeating-linear-gradient(45deg, var(--red-500) 0 10px, var(--red-600) 10px 20px);
+  box-shadow: 0 10px 24px oklch(0 0 0 / 0.35);
+}
+
+.card__face--back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--gold-400), var(--gold-400)) center / 14% 100% no-repeat,
+    linear-gradient(var(--gold-400), var(--gold-400)) center / 100% 11% no-repeat;
+}
+
+.card__face--back::after {
+  content: "";
+  position: relative;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow:
+    -0.9rem -0.5rem 0 -0.15rem var(--gold-400),
+    0.9rem -0.5rem 0 -0.15rem var(--gold-400),
+    inset 0 -4px 0 oklch(0.7 0.14 75);
+}
+
+/* Anverso: dibujo navideño */
+.card__face--front {
+  transform: rotateY(180deg);
+  border: 3px solid var(--cream-200);
+  background: var(--cream-100);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  box-shadow: 0 10px 24px oklch(0 0 0 / 0.3);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.card.is-matched .card__face--front {
+  border-color: var(--success);
+  background: var(--pine-300);
+}
+
+.card.is-matched {
+  cursor: default;
+}
+
+/* ---------- 8. Pie ---------- */
+.foot {
+  margin-top: auto;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rules {
+    order: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    width: 100%;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 0;
+  }
+}
