@@ -13,7 +13,9 @@ const SYMBOLS = [
 ];
 
 const TOTAL_PAIRS = SYMBOLS.length;
-const MISMATCH_DELAY = 1000;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const MISMATCH_DELAY = reduceMotion.matches ? 700 : 1000;
+const COLUMNS = 4;
 const BEST_KEY = 'memoria-nochebuena-best';
 
 const boardEl = document.getElementById('board');
@@ -25,6 +27,7 @@ const restartBtn = document.getElementById('restart');
 const winDialog = document.getElementById('win');
 const winText = document.getElementById('win-text');
 const playAgainBtn = document.getElementById('play-again');
+const statusEl = document.getElementById('status');
 
 const state = {
   first: null,
@@ -35,6 +38,19 @@ const state = {
   seconds: 0,
   timerId: null,
 };
+
+// Mensajes para lectores de pantalla
+function announce(message) {
+  statusEl.textContent = message;
+}
+
+function symbolOf(card) {
+  return SYMBOLS.find((symbol) => symbol.id === card.dataset.id);
+}
+
+function labelCard(card, text) {
+  card.setAttribute('aria-label', `Carta ${card.dataset.pos}: ${text}`);
+}
 
 // Baraja de Fisher-Yates
 function shuffle(list) {
@@ -101,6 +117,7 @@ function createCard(symbol, index) {
   card.dataset.id = symbol.id;
   card.dataset.pos = index + 1;
   card.style.setProperty('--i', index);
+  labelCard(card, 'tapada');
   card.innerHTML = `
     <span class="card__inner">
       <span class="card__face card__face--back" aria-hidden="true"></span>
@@ -128,6 +145,7 @@ function newGame() {
   timeEl.textContent = '00:00';
   const deck = shuffle([...SYMBOLS, ...SYMBOLS]);
   boardEl.replaceChildren(...deck.map(createCard));
+  announce(`Nueva partida. Encuentra las ${TOTAL_PAIRS} parejas.`);
 }
 
 function flipCard(card) {
@@ -135,6 +153,7 @@ function flipCard(card) {
 
   startTimer();
   card.classList.add('is-flipped');
+  labelCard(card, symbolOf(card).name);
 
   if (!state.first) {
     state.first = card;
@@ -151,10 +170,14 @@ function checkPair() {
   const { first, second } = state;
 
   if (first.dataset.id === second.dataset.id) {
-    first.classList.add('is-matched');
-    second.classList.add('is-matched');
+    [first, second].forEach((card) => {
+      card.classList.add('is-matched');
+      card.setAttribute('aria-disabled', 'true');
+      labelCard(card, `${symbolOf(card).name}, pareja encontrada`);
+    });
     state.pairs++;
     updateStats();
+    announce(`¡Pareja de ${symbolOf(first).name}! Llevas ${state.pairs} de ${TOTAL_PAIRS}.`);
     resetTurn();
     if (state.pairs === TOTAL_PAIRS) endGame();
     return;
@@ -163,10 +186,13 @@ function checkPair() {
   state.locked = true;
   first.classList.add('is-wrong');
   second.classList.add('is-wrong');
+  announce(`No coinciden: ${symbolOf(first).name} y ${symbolOf(second).name}.`);
 
   setTimeout(() => {
-    first.classList.remove('is-flipped', 'is-wrong');
-    second.classList.remove('is-flipped', 'is-wrong');
+    [first, second].forEach((card) => {
+      card.classList.remove('is-flipped', 'is-wrong');
+      labelCard(card, 'tapada');
+    });
     resetTurn();
   }, MISMATCH_DELAY);
 }
@@ -186,6 +212,22 @@ function endGame() {
   // Pequeña pausa para que se vea la animación de la última pareja
   setTimeout(() => winDialog.showModal(), 900);
 }
+
+/* ---------- Teclado: moverse por el tablero con las flechas ---------- */
+const ARROWS = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -COLUMNS, ArrowDown: COLUMNS };
+
+boardEl.addEventListener('keydown', (event) => {
+  const step = ARROWS[event.key];
+  if (step === undefined) return;
+  const cards = [...boardEl.children];
+  const current = cards.indexOf(document.activeElement);
+  if (current === -1) return;
+  const next = cards[current + step];
+  if (next) {
+    event.preventDefault();
+    next.focus();
+  }
+});
 
 restartBtn.addEventListener('click', newGame);
 playAgainBtn.addEventListener('click', () => {

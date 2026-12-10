@@ -70,6 +70,7 @@
           <li>Si los dibujos coinciden, la pareja se queda descubierta.</li>
           <li>Si no coinciden, se vuelven a tapar: intenta recordar dónde estaban.</li>
           <li>Ganas cuando encuentras las 8 parejas. Cuantos menos movimientos, mejor.</li>
+          <li>También puedes jugar con el teclado: flechas para moverte y Enter para girar.</li>
         </ol>
         <p class="best">Mejor partida: <strong id="best">—</strong></p>
         <button class="btn" id="restart" type="button">Nueva partida</button>
@@ -77,6 +78,7 @@
 
       <section class="board-wrap" aria-label="Tablero de cartas">
         <div class="board" id="board"></div>
+        <p class="sr-only" id="status" role="status" aria-live="polite"></p>
       </section>
     </main>
 
