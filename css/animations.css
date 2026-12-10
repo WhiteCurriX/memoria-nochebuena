@@ -185,10 +185,13 @@
   animation: confetti-fall 2.6s linear infinite;
 }
 
-.confetti i:nth-child(odd) { animation-duration: 3.2s; }
-.confetti i:nth-child(3n) { animation-delay: -0.9s; }
-.confetti i:nth-child(4n) { animation-delay: -1.7s; }
-.confetti i:nth-child(5n) { animation-duration: 2.2s; }
+/* Cada pieza con su ritmo (misma especificidad que la regla de arriba) */
+.win[open] .confetti i:nth-child(odd) { animation-duration: 3.2s; }
+.win[open] .confetti i:nth-child(3n) { animation-delay: -0.9s; }
+.win[open] .confetti i:nth-child(4n) { animation-delay: -1.7s; }
+.win[open] .confetti i:nth-child(5n) { animation-duration: 2.2s; }
+.win[open] .confetti i:nth-child(7n) { animation-delay: -2.3s; }
+.win[open] .confetti i:nth-child(2) { animation-delay: -0.4s; }
 
 @keyframes pop-in {
   from {
