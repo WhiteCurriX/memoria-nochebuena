@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memoria de Nochebuena · Juego navideño</title>
+  <meta name="description" content="Juego de memoria navideño hecho con CSS: encuentra todas las parejas de cartas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="brand">
+        <p class="brand__kicker">Juego navideño · Interciclo</p>
+        <h1 class="brand__title">Memoria de <span>Nochebuena</span></h1>
+      </div>
+
+      <ul class="stats">
+        <li class="stat">
+          <span class="stat__label">Movimientos</span>
+          <span class="stat__value" id="moves">0</span>
+        </li>
+        <li class="stat">
+          <span class="stat__label">Parejas</span>
+          <span class="stat__value"><span id="pairs">0</span>/8</span>
+        </li>
+        <li class="stat">
+          <span class="stat__label">Tiempo</span>
+          <span class="stat__value" id="time">00:00</span>
+        </li>
+      </ul>
+    </header>
+
+    <main class="layout">
+      <aside class="rules">
+        <h2>Cómo se juega</h2>
+        <ol>
+          <li>Pulsa dos cartas para darles la vuelta.</li>
+          <li>Si los dibujos coinciden, la pareja se queda descubierta.</li>
+          <li>Si no coinciden, se vuelven a tapar: intenta recordar dónde estaban.</li>
+          <li>Ganas cuando encuentras las 8 parejas. Cuantos menos movimientos, mejor.</li>
+        </ol>
+        <p class="best">Mejor partida: <strong id="best">—</strong></p>
+        <button class="btn" id="restart" type="button">Nueva partida</button>
+      </aside>
+
+      <section class="board-wrap" aria-label="Tablero de cartas">
+        <div class="board" id="board"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      Hecho con HTML, mucho CSS y un poco de JavaScript · Curro Romero Díaz · 1º DAM
+    </footer>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
